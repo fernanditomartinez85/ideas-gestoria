@@ -28,6 +28,11 @@ a{color:var(--navy)}
 .membrete span{font-size:15px;color:var(--soft)}
 h1{font:700 clamp(34px,4.6vw,54px)/1.08 "Source Serif 4",serif;letter-spacing:-.015em;margin:0 0 12px;color:var(--navy);max-width:22ch}
 .entrada{font-size:19px;color:var(--soft);margin:0 0 24px;max-width:62ch}
+.portada{max-width:860px;margin:0 auto;text-align:center}
+.portada h1{max-width:none;margin-bottom:10px}
+.portada .entrada{max-width:none;text-align:justify;text-align-last:center;hyphens:auto}
+.intro .entrada{max-width:none;text-align:justify;hyphens:auto}
+.aviso{text-align:justify;hyphens:auto;max-width:none}
 .cargo{font:600 17px "Source Sans 3",sans-serif;color:var(--ink);margin:0 0 18px}
 .seccion{font:700 clamp(26px,3vw,34px)/1.15 "Source Serif 4",serif;color:var(--navy);margin:34px 0 10px;padding-top:24px;border-top:1px solid var(--line)}
 .indice{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:24px}
@@ -108,12 +113,16 @@ dialog::backdrop{background:rgba(10,20,35,.45)}
 <div class="band membrete"><div class="in"><b>Página de presentación</b><span>Candidatura · Alcalá de Henares</span></div></div>
 
 <header class="band"><div class="in">
-  <h1>Fernando Martínez Rodríguez</h1>
-  <p class="cargo">Administrativo · Técnico Superior en Administración y Finanzas · Máster en Data Science y en Inteligencia Artificial</p>
-  <p class="entrada">Esta página acompaña a mi candidatura. En ella muestro, con algunos ejemplos sencillos, lo que podría aportar a una gestoría: además de asumir el trabajo administrativo del día a día, agilizar tareas manuales y repetitivas, que consumen tiempo y son propensas a errores.</p>
+  <div class="portada">
+    <h1>Fernando Martínez Rodríguez</h1>
+    <p class="cargo">Administrativo · Técnico Superior en Administración y Finanzas · Máster en Data Science y en Inteligencia Artificial</p>
+    <p class="entrada">Esta página acompaña a mi candidatura. En ella muestro, con algunos ejemplos sencillos, lo que podría aportar a una gestoría: además de asumir el trabajo administrativo del día a día, agilizar tareas manuales y repetitivas, que consumen tiempo y son propensas a errores.</p>
+  </div>
+  <div class="intro">
   <h2 class="seccion">Cómo agilizar el trabajo de una gestoría</h2>
   <p class="entrada">Los siguientes ejemplos recogen, de forma general, tareas que muchas gestorías siguen realizando de forma manual. Cada despacho tiene su propia organización y sus propios procedimientos; el objetivo es mostrar que, partiendo de sus necesidades concretas, es posible diseñar una solución más ágil y adaptada a su forma de trabajar.</p>
   <p class="entrada" style="font-size:17px">En cada ejemplo: la necesidad, una posible solución funcionando en vídeo, qué se haría después con el resultado y un cálculo orientativo del tiempo.</p>
+  </div>
   <nav class="indice" id="indice" aria-label="Las cuatro tareas"></nav>
   <p class="aviso" style="margin-bottom:16px"><b>Las cifras de esta página son un ejemplo orientativo.</b> Están calculadas para una gestoría tipo de 40 clientes, con tiempos de referencia publicados o estimados y el salario del convenio del sector. En cada despacho el ahorro real puede ser mayor o menor: depende del volumen de documentos, de cómo se trabaja hoy y del programa que se use.</p>
   <button type="button" class="boton abrir-form">¿Alguna pregunta?</button>
