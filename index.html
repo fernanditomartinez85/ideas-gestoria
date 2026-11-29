@@ -79,6 +79,7 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
 .proyecto{background:var(--paper);border-top:3px solid var(--navy);padding:18px 20px}
 .proyecto h3{font:600 20px/1.25 "Source Serif 4",serif;color:var(--navy);margin:0 0 10px}
 .proyecto p{font-size:16px}
+.proyecto b{color:var(--navy);font-weight:700}
 .proyecto .tabla{margin:6px 0 4px}
 .firma{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:3px double var(--navy);padding-top:16px;font-size:15px}
 .firma b{font:600 18px "Source Serif 4",serif;color:var(--navy)}
@@ -158,18 +159,17 @@ dialog::backdrop{background:rgba(10,20,35,.45)}
   <h2>Sobre mí</h2>
   <div class="dos">
     <div>
-      <p>Trabajo como administrativo desde 2020, en tareas de facturación, revisión de albaranes, conciliación y gestión de pedidos, con SAP Business One, ContaPlus y Excel. Anteriormente dirigí un negocio propio y coordiné un equipo de 30 personas, una etapa que me enseñó a organizar el trabajo y a tratar con clientes y proveedores.</p>
+      <p>Trabajo como administrativo desde 2020, en tareas de facturación, revisión de albaranes, conciliación y gestión de pedidos, con SAP Business One, ContaPlus y Excel.</p>
       <p>Soy Técnico Superior en Administración y Finanzas y he completado dos másteres, en Data Science y en Inteligencia Artificial. Las herramientas que aparecen en esta página las he desarrollado yo, en Python y con apoyo de la IA.</p>
       <p>Busco incorporarme a un equipo como administrativo, con la ilusión de seguir aprendiendo junto a profesionales con experiencia. Mi propósito es sencillo: hacer bien el trabajo de cada día y, una vez conocida la forma de trabajar de la gestoría, contribuir a que las tareas más repetitivas requieran menos tiempo y generen menos errores.</p>
     </div>
     <div class="proyecto">
       <h3>Un caso real: la facturación de albaranes</h3>
-      <p>En mi puesto actual, cada quincena había que preparar, a partir de los informes de tres proveedores con formatos distintos, el fichero que se carga en el sistema de facturación: unas 3.500 líneas en las que asignar el centro de coste, depurar filas y respetar un formato exacto de 109 caracteres por línea.</p>
-      <p>Desarrollé una herramienta que realiza el proceso de forma automática, valida cada línea y avisa de los datos incompletos antes de generar el fichero. Más adelante le añadí un módulo que lee los albaranes escaneados y las facturas de los proveedores y los coteja con lo grabado en el sistema, indicando qué cuadra y qué conviene revisar.</p>
+      <p>Cada quincena, <b>3.500 líneas</b> de tres proveedores distintos había que convertir a mano en el fichero de facturación. Desarrollé una herramienta que lo hace <b>de forma automática</b>, valida cada línea y <b>coteja albaranes y facturas</b> con lo grabado en el sistema.</p>
       <table class="tabla">
-        <tr><td>Tiempo por quincena, antes</td><td class="n">45-70 min</td></tr>
-        <tr><td>Tiempo por quincena, con la herramienta</td><td class="n">unos 5 min</td></tr>
-        <tr><td>Ahorro al año</td><td class="n">18-26 h</td></tr>
+        <tr><td>Antes, por quincena</td><td class="n">45-70 min</td></tr>
+        <tr><td>Ahora</td><td class="n"><b>unos 5 min</b></td></tr>
+        <tr><td><b>Ahorro al año</b></td><td class="n"><b>18-26 horas</b></td></tr>
       </table>
       <p class="nota">Código publicado, con los datos anonimizados: <a href="https://github.com/fernanditomartinez85/generador-txt-albaranes">github.com/fernanditomartinez85/generador-txt-albaranes</a></p>
     </div>
