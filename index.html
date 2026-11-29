@@ -35,18 +35,20 @@ h1{font:700 clamp(34px,4.6vw,54px)/1.08 "Source Serif 4",serif;letter-spacing:-.
 .aviso{text-align:justify;hyphens:auto;max-width:none}
 .cargo{font:600 17px "Source Sans 3",sans-serif;color:var(--ink);margin:0 0 18px}
 .seccion{font:700 clamp(26px,3vw,34px)/1.15 "Source Serif 4",serif;color:var(--navy);margin:34px 0 10px;padding-top:24px;border-top:1px solid var(--line)}
-.indice{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:24px}
-.indice a{display:block;padding:14px 14px 14px 0;text-decoration:none;color:var(--ink)}
-.indice a+a{padding-left:16px;border-left:1px solid var(--line)}
-.indice small{display:block;font:600 14px "Source Sans 3";color:var(--soft)}
-.indice b{font:600 18px/1.25 "Source Serif 4",serif;color:var(--navy)}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.indice{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:16px 0 18px;margin-bottom:24px}
+.indice p{margin:0 0 8px;font-weight:600;font-size:15px;color:var(--soft)}
+.indice ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 32px}
+.indice a{font:600 19px/1.4 "Source Serif 4",serif;color:var(--navy);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.indice a:hover{text-decoration-thickness:2px}
+.arriba{display:inline-block;margin-top:14px;font-size:14px}
 .aviso{background:var(--tint);border-left:4px solid var(--navy);padding:14px 18px;margin:0 0 20px;font-size:16px;max-width:80ch}
 .boton{display:inline-block;border:1.5px solid var(--navy);color:var(--navy);text-decoration:none;font-weight:600;padding:9px 18px}
 .boton:hover{background:var(--navy);color:var(--bg)}
 .boton:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 .tarea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;padding-block:38px;border-top:1px solid var(--line);scroll-margin-top:12px}
-.tarea h2{font:700 30px/1.15 "Source Serif 4",serif;margin:0 0 16px;color:var(--navy);display:flex;gap:14px;align-items:baseline}
-.tarea h2 small{font:600 16px "Source Sans 3",sans-serif;color:var(--soft)}
+.tarea h2{font:700 30px/1.15 "Source Serif 4",serif;margin:0 0 16px;color:var(--navy)}
 .tarea h3{font:600 15px "Source Sans 3",sans-serif;color:var(--navy);margin:16px 0 4px}
 .tarea p{margin:0}
 .fuente{font-size:14.5px;color:var(--soft);margin-top:6px!important}
@@ -105,7 +107,8 @@ dialog::backdrop{background:rgba(10,20,35,.45)}
 .acciones .enviar{background:var(--navy);color:var(--bg)}
 .estado{margin-top:12px;font-size:15px;min-height:1.4em}
 .oculto{position:absolute;left:-9999px}
-@media(max-width:860px){.tarea,.dos{grid-template-columns:minmax(0,1fr);gap:22px}figure{position:static}.otras ul{grid-template-columns:repeat(2,minmax(0,1fr))}.indice{grid-template-columns:repeat(2,minmax(0,1fr))}.indice a:nth-child(3){padding-left:0;border-left:0}.indice a:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:700px){.indice ol{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.tarea,.dos{grid-template-columns:minmax(0,1fr);gap:22px}figure{position:static}.otras ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.otras ul{grid-template-columns:minmax(0,1fr)}.tabla{font-size:13.5px}}
 </style>
 </head>
@@ -123,7 +126,7 @@ dialog::backdrop{background:rgba(10,20,35,.45)}
   <p class="entrada">Los siguientes ejemplos recogen, de forma general, tareas que muchas gestorías siguen realizando de forma manual. Cada despacho tiene su propia organización y sus propios procedimientos; el objetivo es mostrar que, partiendo de sus necesidades concretas, es posible diseñar una solución más ágil y adaptada a su forma de trabajar.</p>
   <p class="entrada" style="font-size:17px">En cada ejemplo: la necesidad, una posible solución funcionando en vídeo, qué se haría después con el resultado y un cálculo orientativo del tiempo.</p>
   </div>
-  <nav class="indice" id="indice" aria-label="Las cuatro tareas"></nav>
+  <nav class="indice" id="indice" aria-label="Ejemplos de esta página"><p>Ejemplos de esta página (pulse para ir directamente):</p><ol id="indice-lista"></ol></nav>
   <p class="aviso" style="margin-bottom:16px"><b>Las cifras de esta página son un ejemplo orientativo.</b> Están calculadas para una gestoría tipo de 40 clientes, con tiempos de referencia publicados o estimados y el salario del convenio del sector. En cada despacho el ahorro real puede ser mayor o menor: depende del volumen de documentos, de cómo se trabaja hoy y del programa que se use.</p>
   <button type="button" class="boton abrir-form">¿Alguna pregunta?</button>
 </div></header>
@@ -237,11 +240,11 @@ const h = x => x.toLocaleString("es-ES", {maximumFractionDigits: 1}) + " h";
 const coma = x => String(x).replace(".", ",");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 T.forEach(x => { x.hAntes = x.cant * x.antes / 60; x.hDesp = x.cant * x.despues / 60; x.hAh = x.hAntes - x.hDesp; x.eur = x.hAh * HORA; x.per = x.id === "iva" ? "trimestre" : "mes"; x.veces = x.id === "iva" ? 4 : 12; });
-document.getElementById("indice").innerHTML = T.map(x => `<a href="#${x.id}"><small>${x.n}</small><b>${esc(x.corto)}</b></a>`).join("");
+document.getElementById("indice-lista").innerHTML = T.map((x, i) => `<li><a href="#${x.id}">${i + 1}. ${esc(x.t)}</a></li>`).join("");
 const quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.getElementById("tareas").innerHTML = T.map(x => `<article class="tarea" id="${x.id}">
   <div>
-    <h2><small>${x.n}</small>${esc(x.t)}</h2>
+    <h2>${T.indexOf(x) + 1}. ${esc(x.t)}</h2>
     <h3>La necesidad</h3><p>${esc(x.nec)}</p><p class="fuente">${x.fuente}</p>
     <h3>La solución</h3><p>${esc(x.sol)}</p>
     <h3>Y después</h3><p class="despues">${esc(x.desp)}</p>${x.ref ? `<p class="fuente">${esc(x.ref)}</p>` : ""}
@@ -253,7 +256,8 @@ document.getElementById("tareas").innerHTML = T.map(x => `<article class="tarea"
     </table>
   </div>
   <figure><div class="vid" tabindex="0" role="button" aria-label="Ver en grande: ${esc(x.t)}"><video muted loop playsinline ${quieto ? "" : "autoplay"} preload="metadata" poster="video/clips/${x.p}.jpg"><source src="video/clips/${x.v}.mp4" type="video/mp4"></video></div>
-  <figcaption>Demostración de la herramienta (15 segundos). Pulsa para verla en grande.</figcaption></figure>
+  <figcaption>Demostración de la herramienta (15 segundos). Pulse para verla en grande.</figcaption>
+  <a class="arriba" href="#indice">↑ Volver a los ejemplos</a></figure>
 </article>`).join("");
 document.getElementById("supuestos").innerHTML = `<tr><th>Tarea</th><th class="n">Volumen</th><th class="n">A mano</th><th class="n">Revisión</th><th class="n">Ahorro al año</th></tr>` +
   T.map(x => `<tr><td>${esc(x.corto)}</td><td class="n">${miles(x.cant)} ${x.ud}${x.id === "iva" ? " / trim." : " / mes"}</td><td class="n">${coma(x.antes)} min</td><td class="n">${coma(x.despues)} min</td><td class="n">${eur(x.eur * x.veces)}</td></tr>`).join("");
