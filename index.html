@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ideas para agilizar el trabajo de una gestoría</title>
+<meta name="description" content="Candidatura de Fernando Martínez Rodríguez, administrativo: algunas ideas para agilizar el trabajo de una gestoría.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="fuentes/fuentes.css" rel="stylesheet">
+<style>
+/* VOICE  trabajo, formal: un informe que se deja en la mesa del gestor
+   IDEA   un dossier impreso con membrete: secciones numeradas, filetes finos y una tabla de ejemplo en cada una
+   PICTURE las cuatro demostraciones en vídeo, cada una junto a su necesidad, su solución y lo que se hace después
+   COLOUR papel blanco, tinta casi negra, azul marino #13294b, gris de filete
+   TYPE   Source Serif 4 para títulos + Source Sans 3 para el texto (guardadas en la web)
+   LAYOUT portátil: membrete, título, índice, aviso y botón; cada tarea en dos columnas (texto | vídeo); móvil: una columna */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--paper:light-dark(#f5f6f8,#1b1e22);--ink:light-dark(#1b1c1e,#e9eaec);--soft:light-dark(#5a5f66,#a6abb2);--line:light-dark(#d3d7dd,#33373d);--navy:light-dark(#13294b,#8fb0e3);--tint:light-dark(#eef2f8,#1a2333)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--navy)}
+.band{padding-block:clamp(26px,3.6vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1120px;margin:0 auto}
+.membrete{padding-block:22px!important;border-bottom:3px double var(--navy)}
+.membrete .in{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.membrete b{font:600 20px "Source Serif 4",serif;color:var(--navy)}
+.membrete span{font-size:15px;color:var(--soft)}
+h1{font:700 clamp(34px,4.6vw,54px)/1.08 "Source Serif 4",serif;letter-spacing:-.015em;margin:0 0 12px;color:var(--navy);max-width:22ch}
+.entrada{font-size:19px;color:var(--soft);margin:0 0 24px;max-width:62ch}
+.indice{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:24px}
+.indice a{display:block;padding:14px 14px 14px 0;text-decoration:none;color:var(--ink)}
+.indice a+a{padding-left:16px;border-left:1px solid var(--line)}
+.indice small{display:block;font:600 14px "Source Sans 3";color:var(--soft)}
+.indice b{font:600 18px/1.25 "Source Serif 4",serif;color:var(--navy)}
+.aviso{background:var(--tint);border-left:4px solid var(--navy);padding:14px 18px;margin:0 0 20px;font-size:16px;max-width:80ch}
+.boton{display:inline-block;border:1.5px solid var(--navy);color:var(--navy);text-decoration:none;font-weight:600;padding:9px 18px}
+.boton:hover{background:var(--navy);color:var(--bg)}
+.boton:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.tarea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;padding-block:38px;border-top:1px solid var(--line);scroll-margin-top:12px}
+.tarea h2{font:700 30px/1.15 "Source Serif 4",serif;margin:0 0 16px;color:var(--navy);display:flex;gap:14px;align-items:baseline}
+.tarea h2 small{font:600 16px "Source Sans 3",sans-serif;color:var(--soft)}
+.tarea h3{font:600 15px "Source Sans 3",sans-serif;color:var(--navy);margin:16px 0 4px}
+.tarea p{margin:0}
+.fuente{font-size:14.5px;color:var(--soft);margin-top:6px!important}
+.despues{background:var(--paper);border-left:3px solid var(--navy);padding:10px 14px;margin-top:6px!important}
+.ahorro{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}
+.ahorro caption{text-align:left;font-size:14px;color:var(--soft);padding-bottom:4px;caption-side:top}
+.ahorro td{padding:7px 0;border-bottom:1px solid var(--line)}
+.ahorro td+td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ahorro tr.total td{border-bottom:2px solid var(--navy);font-weight:700;color:var(--navy)}
+figure{margin:0;align-self:start;position:sticky;top:16px}
+.vid{background:#0f1720;border:1px solid var(--line);aspect-ratio:16/9;cursor:zoom-in}
+.vid video{display:block;width:100%;height:100%}
+.vid:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.calculo{background:var(--paper);border-top:3px double var(--navy)}
+.calculo h2,.otras h2,.yo h2{font:700 26px/1.2 "Source Serif 4",serif;color:var(--navy);margin:0 0 14px}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.tabla{width:100%;border-collapse:collapse;font-size:15.5px}
+.tabla th{text-align:left;font-weight:600;color:var(--soft);border-bottom:1px solid var(--ink);padding:6px 8px 6px 0}
+.tabla td{padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tabla td.n,.tabla th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.nota{font-size:14.5px;color:var(--soft);margin-top:12px}
+.otras ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.otras li{border-top:2px solid var(--navy);padding-top:10px;font-size:16px}
+.otras b{display:block;font:600 19px "Source Serif 4",serif}
+.otras li p{margin:0 0 10px}
+.otras details summary{cursor:pointer;color:var(--navy);font-weight:600;font-size:15px}
+.otras details[open] summary{margin-bottom:8px}
+.otras video{display:block;width:100%;aspect-ratio:16/9;background:#0f1720;border:1px solid var(--line)}
+.otras .abrir{display:inline-block;margin-top:6px;font-size:14px}
+.yo{border-top:1px solid var(--line)}
+.yo p{margin:0 0 10px;max-width:70ch}
+.firma{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:3px double var(--navy);padding-top:16px;font-size:15px}
+.firma b{font:600 18px "Source Serif 4",serif;color:var(--navy)}
+.legal{font-size:13.5px;color:var(--soft);margin-top:14px}
+.boton{cursor:pointer;font:600 16px "Source Sans 3",sans-serif;background:transparent}
+dialog{border:1px solid var(--line);border-top:4px solid var(--navy);padding:0;width:min(560px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(10,20,35,.45)}
+.form{padding:22px 24px 24px}
+.form h2{font:700 24px "Source Serif 4",serif;color:var(--navy);margin:0 0 6px}
+.form p{margin:0 0 14px;color:var(--soft);font-size:15px}
+.form label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}
+.form input[type=text],.form input[type=email],.form textarea{width:100%;font:16px "Source Sans 3",sans-serif;padding:9px 11px;border:1px solid var(--soft);background:var(--bg);color:var(--ink)}
+.form textarea{min-height:140px;resize:vertical}
+.form input:focus,.form textarea:focus{outline:2px solid var(--navy);outline-offset:1px}
+.form .check{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--soft)}
+.form .check input{margin-top:4px}
+.acciones{display:flex;gap:12px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.acciones .enviar{background:var(--navy);color:var(--bg)}
+.estado{margin-top:12px;font-size:15px;min-height:1.4em}
+.oculto{position:absolute;left:-9999px}
+@media(max-width:860px){.tarea,.dos{grid-template-columns:minmax(0,1fr);gap:22px}figure{position:static}.otras ul{grid-template-columns:repeat(2,minmax(0,1fr))}.indice{grid-template-columns:repeat(2,minmax(0,1fr))}.indice a:nth-child(3){padding-left:0;border-left:0}.indice a:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:600px){.otras ul{grid-template-columns:minmax(0,1fr)}.tabla{font-size:13.5px}}
+</style>
+</head>
+<body>
+<div class="band membrete"><div class="in"><b>Fernando Martínez Rodríguez</b><span>Administrativo · Alcalá de Henares</span></div></div>
+
+<header class="band"><div class="in">
+  <h1>Algunas ideas para agilizar el trabajo de una gestoría</h1>
+  <p class="entrada">Son ejemplos sencillos y generales de tareas que en muchas gestorías se siguen haciendo a mano. Cada gestoría es un mundo y tiene su forma de trabajar; lo que pretenden mostrar es que, conociendo la necesidad concreta de cada despacho, se puede buscar una solución más ágil que encaje con ella.</p>
+  <p class="entrada">Si me incorporase a una gestoría, además de asumir el trabajo administrativo del día a día, en el que tengo experiencia y también mucho por aprender, esto es lo que podría aportar: conocer cómo se trabaja por dentro e ir haciendo más eficientes algunas tareas.</p>
+  <p class="entrada" style="font-size:17px">En cada ejemplo: la necesidad, una posible solución funcionando en vídeo, qué se haría después con el resultado y un cálculo orientativo del tiempo.</p>
+  <nav class="indice" id="indice" aria-label="Las cuatro tareas"></nav>
+  <p class="aviso" style="margin-bottom:16px"><b>Las cifras de esta página son un ejemplo orientativo.</b> Están calculadas para una gestoría tipo de 40 clientes, con tiempos de referencia publicados o estimados y el salario del convenio del sector. En cada despacho el ahorro real puede ser mayor o menor: depende del volumen de documentos, de cómo se trabaja hoy y del programa que se use.</p>
+  <button type="button" class="boton abrir-form">¿Alguna pregunta?</button>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="in" id="tareas"></div></main>
+
+<section class="band calculo"><div class="in">
+  <h2>Cómo se ha calculado el ejemplo</h2>
+  <div class="dos">
+    <div>
+      <p><b>Coste de una hora de trabajo: unos 14,86 €.</b></p>
+      <div class="scroll"><table class="tabla">
+        <tr><td>Salario anual de un Oficial 1.ª en 2026 (IX Convenio colectivo estatal de gestorías administrativas, anexo I)</td><td class="n">20.109,56 €</td></tr>
+        <tr><td>Cotización a la Seguridad Social a cargo de la empresa (aprox. 31,5 %)</td><td class="n">+ 6.334,51 €</td></tr>
+        <tr><td>Coste anual para la gestoría</td><td class="n">26.444,07 €</td></tr>
+        <tr><td>Jornada máxima anual del convenio (art. 21)</td><td class="n">1.780 h</td></tr>
+        <tr><td><b>Coste por hora</b></td><td class="n"><b>14,86 €</b></td></tr>
+      </table></div>
+      <p class="nota">Fuente: <a href="https://www.boe.es/boe/dias/2024/08/30/pdfs/BOE-A-2024-17575.pdf">BOE núm. 210, de 30 de agosto de 2024 (BOE-A-2024-17575)</a>. Es el salario mínimo de convenio; con sueldos reales más altos, el ahorro crece en la misma proporción.</p>
+    </div>
+    <div>
+      <p><b>Gestoría de referencia: 40 clientes.</b></p>
+      <div class="scroll"><table class="tabla" id="supuestos"></table></div>
+      <ul class="nota" style="margin:8px 0 0;padding-left:18px">
+        <li>Facturas: lo publicado va de 3 a 15 minutos por factura registrada a mano (<a href="https://copilotgestoria.com/blog/automatizar-procesamiento-facturas-ocr-ia-gestoria">3-5 min en gestorías</a>; <a href="https://payhawk.com/es/blog/por-que-se-tarda-tanto-tiempo-en-procesar-manualmente-las-facturas">unos 10 min</a>). Aquí, 3.</li>
+        <li>Banco: <a href="https://getquipu.com/blog/conciliacion-bancaria-como-realizarla/">2 a 4 horas al mes por cada 50-100 movimientos</a>, entre 1,2 y 4,8 minutos por movimiento. Aquí, 1.</li>
+        <li>IVA trimestral y transferencias: no hay una referencia publicada; los minutos son una estimación propia.</li>
+        <li>Tamaño: la mayoría de los despachos tienen <a href="https://www.wolterskluwer.com/es-es/news/los-despachos-profesionales-sector-en-expansion-barometro-asesoria-2024">entre 4 y 10 profesionales</a>; 40 clientes equivale a la cartera de una sola persona.</li>
+      </ul>
+      <p class="nota">Las referencias proceden en su mayoría de empresas de software, no de estudios independientes.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band otras"><div class="in">
+  <h2>Otras ideas</h2>
+  <ul id="otras"></ul>
+  <p class="nota">Las ocho demostraciones seguidas, en un solo vídeo: <a href="video/demostracion_completa.mp4">ver el vídeo completo (2 min 13 s)</a>.</p>
+</div></section>
+
+<section class="band yo"><div class="in">
+  <h2>Sobre mí</h2>
+  <p>Soy administrativo desde 2020 (facturación, albaranes, conciliación, SAP Business One y ContaPlus), Técnico Superior en Administración y Finanzas y he cursado dos másteres, en Data Science y en Inteligencia Artificial. Estas herramientas las he desarrollado yo, en Python y con ayuda de IA.</p>
+  <p>En mi propio puesto automaticé el cuadre de albaranes: pasó de 45-70 minutos a unos 5.</p>
+  <p>Busco incorporarme a un equipo como administrativo. Tengo experiencia, pero sé que me queda mucho por aprender, y eso es precisamente lo que busco. Lo que puedo ofrecer es hacer bien el trabajo de cada día y, conociendo cómo funciona la gestoría por dentro, ir encontrando la manera de que algunas tareas lleven menos tiempo y den menos errores.</p>  <div class="firma"><b>Fernando Martínez Rodríguez</b><button type="button" class="boton abrir-form">¿Alguna pregunta?</button></div>
+  <p class="legal">Aviso legal: página personal de Fernando Martínez Rodríguez con fines informativos.</p>
+</div></section>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <form class="form" id="form" novalidate>
+    <h2 id="dlg-t">¿Alguna pregunta?</h2>
+    <p>Escriba su consulta y le responderé por correo.</p>
+    <label for="f-nombre">Nombre</label><input type="text" id="f-nombre" name="nombre" autocomplete="name" required>
+    <label for="f-correo">Correo para responderle</label><input type="email" id="f-correo" name="correo" autocomplete="email" required>
+    <label for="f-msg">Consulta</label><textarea id="f-msg" name="mensaje" required></textarea>
+    <input type="checkbox" name="botcheck" class="oculto" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="check"><input type="checkbox" id="f-ok" required><span>Acepto que Fernando Martínez Rodríguez use estos datos solo para responder a esta consulta. No se ceden a nadie y puede pedir que se borren en cualquier momento contestando a la respuesta.</span></label>
+    <div class="acciones"><button type="button" class="boton" id="f-cerrar">Cancelar</button><button type="submit" class="boton enviar" id="f-enviar">Enviar</button></div>
+    <div class="estado" id="f-estado" role="status" aria-live="polite"></div>
+  </form>
+</dialog>
+
+<script>
+{
+const HORA = 14.86;
+const T = [
+  {id: "facturas", n: "I", corto: "Registro de facturas", t: "Registro de facturas recibidas", v: "1_facturas", p: "1",
+   nec: "Cada trimestre llegan cientos de facturas de proveedores en PDF y alguien las teclea una a una en el programa de contabilidad: proveedor, NIF, fecha, base, IVA y total. Es lento y un número mal copiado o una factura metida dos veces se descubre tarde.",
+   fuente: `Un <a href="https://www.cegid.com/ib/es/blog/automatizacion-contable-asesorias/">estudio de Cegid entre más de 4.000 asesorías pequeñas</a> señala la contabilización de facturas y la conciliación bancaria como las tareas mecánicas que más horas les quitan.`,
+   sol: "Una herramienta que lee cada PDF, extrae los datos, comprueba que el NIF es válido y que base más IVA da el total, aparta las repetidas y deja un archivo listo para importar en el programa de contabilidad.",
+   desp: "El archivo se importa en el programa de contabilidad (A3, Contasol, Sage…) y las facturas quedan registradas. Las que la herramienta aparta se revisan a mano. Con el libro hecho, el IVA del trimestre sale casi solo (tarea III).",
+   ej: "gestoría de 40 clientes, en un mes", cant: 600, ud: "facturas", antes: 3, despues: .5},
+  {id: "banco", n: "II", corto: "Conciliación bancaria", t: "Conciliación bancaria", v: "3_banco", p: "3",
+   nec: "Puntear el extracto del banco de cada cliente contra sus facturas: buscar a qué factura corresponde cada cobro, detectar los pagos parciales y los movimientos que nadie sabe justificar.",
+   fuente: `Es la otra tarea que el <a href="https://www.cegid.com/ib/es/blog/automatizacion-contable-asesorias/">estudio de Cegid</a> sitúa entre las que más tiempo consumen; a mano se calculan <a href="https://getquipu.com/blog/conciliacion-bancaria-como-realizarla/">2 a 4 horas al mes por cada 50-100 movimientos</a>.`,
+   sol: "Una herramienta que lee el extracto en Norma 43, el formato que descargan todos los bancos, y casa cada cobro con su factura por número, importe y nombre. Señala los cobros parciales, los ingresos sin factura y las facturas pendientes de cobro.",
+   desp: "Lo conciliado se marca en contabilidad. Con la lista de lo que no cuadra se pide al cliente el justificante de los cargos sin factura y se le avisa de los cobros que tiene pendientes.",
+   ej: "gestoría de 40 clientes, en un mes", cant: 1000, ud: "movimientos", antes: 1, despues: .2},
+  {id: "iva", n: "III", corto: "IVA trimestral (303)", t: "IVA trimestral: borrador del modelo 303", v: "7_iva", p: "7",
+   nec: "Cada trimestre hay que preparar el 303 de cada cliente: sumar el IVA repercutido y el soportado por tipos, comprobar que no se cuela ninguna factura de otro trimestre ni ninguna pendiente de revisar, y pasar las cifras a la declaración.",
+   fuente: `Lo fiscal es lo que más piden las empresas a sus asesorías, por delante de lo laboral y lo contable (<a href="https://www.legaltoday.com/actualidad-juridica/noticias-de-derecho/barometro-del-cliente-de-los-despachos-profesionales-edicion-2021-2021-07-05/">Barómetro del cliente de los despachos profesionales</a>), y el 303 lo presentan cada trimestre la mayoría de autónomos y sociedades.`,
+   sol: "Una herramienta que junta los libros de facturas emitidas y recibidas del trimestre, aparta las que no deben entrar y calcula las casillas principales del 303: bases y cuotas por tipo, total devengado, IVA deducible y resultado.",
+   desp: "Se revisa el borrador, se completan las casillas propias de cada cliente (compensaciones de trimestres anteriores, prorrata…) y se presenta en la sede de la Agencia Tributaria.",
+   ej: "40 clientes, cada trimestre", cant: 40, ud: "declaraciones", antes: 20, despues: 5},
+  {id: "trafico", n: "IV", corto: "Transferencias de vehículos", t: "Transferencias de vehículos", v: "8_trafico", p: "8",
+   nec: "Para cada venta de un coche hay que comprobar los documentos de comprador y vendedor, buscar el valor del vehículo en las tablas de Hacienda, calcular el impuesto, redactar contrato y mandato y no pasarse de plazo con la DGT.",
+   fuente: `En 2025 se vendieron en España <a href="https://www.motor.es/noticias/ventas-coches-ocasion-2025-espana-2025107578.html">2.218.824 turismos de ocasión</a> (Ganvam), y la tramitación de transferencias ante la DGT es una de las funciones propias de los gestores administrativos (<a href="https://www.consejogestores.org/actividad/">Consejo General de Colegios de Gestores Administrativos</a>).`,
+   sol: "Una herramienta que comprueba los DNI, calcula el valor fiscal (precio medio de las tablas de Hacienda por el coeficiente de antigüedad), la base y la cuota del impuesto, avisa si vende una empresa (va con IVA, no con ITP) y prepara en Word el contrato y el mandato con la lista de documentos y plazos.",
+   desp: "Se firman contrato y mandato, el comprador presenta el modelo 620 con la cuota calculada (en la Comunidad de Madrid, 30 días hábiles desde la firma) o la factura con IVA si vende una empresa, y se tramita el cambio de titularidad en la DGT, que da 30 días desde la firma.",
+   ref: "Se toma como referencia la Comunidad de Madrid (4 % y 30 días hábiles). El tipo y el plazo dependen de la comunidad donde vive el comprador y pueden ser distintos en otra. Si el coche fue más de seis meses taxi, de autoescuela o de alquiler sin conductor, el valor de tablas se reduce al 70 %, y la herramienta lo aplica.",
+   ej: "30 transferencias en un mes", cant: 30, ud: "transferencias", antes: 25, despues: 5},
+];
+const miles = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+const eur = x => miles(x) + " €";
+const h = x => x.toLocaleString("es-ES", {maximumFractionDigits: 1}) + " h";
+const coma = x => String(x).replace(".", ",");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+T.forEach(x => { x.hAntes = x.cant * x.antes / 60; x.hDesp = x.cant * x.despues / 60; x.hAh = x.hAntes - x.hDesp; x.eur = x.hAh * HORA; });
+document.getElementById("indice").innerHTML = T.map(x => `<a href="#${x.id}"><small>${x.n}</small><b>${esc(x.corto)}</b></a>`).join("");
+const quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.getElementById("tareas").innerHTML = T.map(x => `<article class="tarea" id="${x.id}">
+  <div>
+    <h2><small>${x.n}</small>${esc(x.t)}</h2>
+    <h3>La necesidad</h3><p>${esc(x.nec)}</p><p class="fuente">${x.fuente}</p>
+    <h3>La solución</h3><p>${esc(x.sol)}</p>
+    <h3>Y después</h3><p class="despues">${esc(x.desp)}</p>${x.ref ? `<p class="fuente">${esc(x.ref)}</p>` : ""}
+    <table class="ahorro"><caption>Ejemplo orientativo · ${esc(x.ej)}</caption>
+      <tr><td>A mano (${miles(x.cant)} ${x.ud} × ${coma(x.antes)} min)</td><td>${h(x.hAntes)}</td></tr>
+      <tr><td>Con la herramienta, solo revisar (${coma(x.despues)} min)</td><td>${h(x.hDesp)}</td></tr>
+      <tr class="total"><td>Tiempo liberado (aprox.)</td><td>${h(x.hAh)} · ${eur(x.eur)}</td></tr>
+    </table>
+  </div>
+  <figure><div class="vid" tabindex="0" role="button" aria-label="Ver en grande: ${esc(x.t)}"><video muted loop playsinline ${quieto ? "" : "autoplay"} preload="metadata" poster="video/clips/${x.p}.jpg"><source src="video/clips/${x.v}.mp4" type="video/mp4"></video></div>
+  <figcaption>Demostración de la herramienta (15 segundos). Pulsa para verla en grande.</figcaption></figure>
+</article>`).join("");
+document.getElementById("supuestos").innerHTML = `<tr><th>Tarea</th><th class="n">Volumen</th><th class="n">A mano</th><th class="n">Revisión</th><th class="n">Liberado</th></tr>` +
+  T.map(x => `<tr><td>${esc(x.corto)}</td><td class="n">${miles(x.cant)} ${x.ud}${x.id === "iva" ? " / trim." : " / mes"}</td><td class="n">${coma(x.antes)} min</td><td class="n">${coma(x.despues)} min</td><td class="n">${eur(x.eur)}</td></tr>`).join("");
+// Formulario de consultas: lo envía Web3Forms (gratis) al correo asociado a la clave, sin que el correo aparezca en la web.
+// La clave se pide en https://web3forms.com con el correo donde se quieren recibir las consultas.
+const CLAVE_WEB3FORMS = "";
+const dlg = document.getElementById("dlg"), form = document.getElementById("form"), estado = document.getElementById("f-estado"), enviar = document.getElementById("f-enviar");
+document.querySelectorAll(".abrir-form").forEach(b => b.addEventListener("click", () => {
+  estado.textContent = "";
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  document.getElementById("f-nombre").focus();
+}));
+document.getElementById("f-cerrar").addEventListener("click", () => dlg.close ? dlg.close() : dlg.removeAttribute("open"));
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const nombre = form.nombre.value.trim(), correo = form.correo.value.trim(), mensaje = form.mensaje.value.trim();
+  if (!nombre || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo) || !mensaje) { estado.textContent = "Rellene su nombre, un correo válido y la consulta."; return; }
+  if (!document.getElementById("f-ok").checked) { estado.textContent = "Para enviarla, marque la casilla de aceptación."; return; }
+  if (form.botcheck.checked) return;
+  if (!CLAVE_WEB3FORMS) { estado.textContent = "El formulario todavía no está activado."; return; }
+  enviar.disabled = true; estado.textContent = "Enviando…";
+  try {
+    const r = await fetch("https://api.web3forms.com/submit", {method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify({access_key: CLAVE_WEB3FORMS, subject: "Consulta desde la web de automatización: " + nombre, from_name: "Web de automatización", name: nombre, email: correo, message: mensaje})});
+    const j = await r.json();
+    if (j.success) { form.reset(); estado.textContent = "Consulta enviada. Le responderé lo antes posible."; }
+    else estado.textContent = "No se ha podido enviar. Inténtelo de nuevo en unos minutos.";
+  } catch (err) { estado.textContent = "No se ha podido enviar. Inténtelo de nuevo en unos minutos."; }
+  enviar.disabled = false;
+});
+const OTRAS = [
+  {t: "Documentación de clientes", d: "Leer el buzón, guardar cada adjunto en la carpeta de su cliente y trimestre, y avisar a quien no ha mandado nada.", v: "2_documentacion", p: "2"},
+  {t: "Notificaciones", d: "Ordenarlas por los días que quedan antes de darse por notificadas y preparar el aviso a cada cliente.", v: "4_notificaciones", p: "4"},
+  {t: "Calendario fiscal", d: "Los plazos de cada modelo por cliente, con aviso previo, y la caducidad de los certificados digitales.", v: "5_calendario", p: "5"},
+  {t: "Altas de trabajadores", d: "Ficha de cada alta y sus fechas: Seguridad Social, Contrat@, periodo de prueba y fin de contrato.", v: "6_laboral", p: "6"},
+];
+document.getElementById("otras").innerHTML = OTRAS.map(o => `<li><b>${esc(o.t)}</b><p>${esc(o.d)}</p>
+  <video controls playsinline preload="none" poster="video/clips/${o.p}.jpg" aria-label="Demostración: ${esc(o.t)}"><source src="video/clips/${o.v}.mp4" type="video/mp4"></video>
+  <a class="abrir" href="video/clips/${o.v}.mp4">Abrir el vídeo aparte</a></li>`).join("");
+document.querySelectorAll(".vid").forEach(c => {
+  const v = c.querySelector("video");
+  v.addEventListener("loadedmetadata", () => { try { v.currentTime = 11.5; } catch (e) {} }, {once: true});
+  const grande = () => {
+    v.currentTime = 0; v.controls = true;
+    const p = v.play(); if (p && p.catch) p.catch(() => {});
+    const fs = v.requestFullscreen || v.webkitEnterFullscreen || v.webkitRequestFullscreen;
+    if (fs) try { const q = fs.call(v); if (q && q.catch) q.catch(() => {}); } catch (e) {}
+  };
+  c.addEventListener("click", grande);
+  c.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); grande(); } });
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) v.controls = false; });
+});
+}
+</script>
+</body>
+</html>
