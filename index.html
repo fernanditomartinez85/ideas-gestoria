@@ -206,7 +206,7 @@ const eur = x => miles(x) + " €";
 const h = x => x.toLocaleString("es-ES", {maximumFractionDigits: 1}) + " h";
 const coma = x => String(x).replace(".", ",");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-T.forEach(x => { x.hAntes = x.cant * x.antes / 60; x.hDesp = x.cant * x.despues / 60; x.hAh = x.hAntes - x.hDesp; x.eur = x.hAh * HORA; });
+T.forEach(x => { x.hAntes = x.cant * x.antes / 60; x.hDesp = x.cant * x.despues / 60; x.hAh = x.hAntes - x.hDesp; x.eur = x.hAh * HORA; x.per = x.id === "iva" ? "trimestre" : "mes"; x.veces = x.id === "iva" ? 4 : 12; });
 document.getElementById("indice").innerHTML = T.map(x => `<a href="#${x.id}"><small>${x.n}</small><b>${esc(x.corto)}</b></a>`).join("");
 const quieto = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.getElementById("tareas").innerHTML = T.map(x => `<article class="tarea" id="${x.id}">
@@ -218,14 +218,15 @@ document.getElementById("tareas").innerHTML = T.map(x => `<article class="tarea"
     <table class="ahorro"><caption>Ejemplo orientativo · ${esc(x.ej)}</caption>
       <tr><td>A mano (${miles(x.cant)} ${x.ud} × ${coma(x.antes)} min)</td><td>${h(x.hAntes)}</td></tr>
       <tr><td>Con la herramienta, solo revisar (${coma(x.despues)} min)</td><td>${h(x.hDesp)}</td></tr>
-      <tr class="total"><td>Tiempo liberado (aprox.)</td><td>${h(x.hAh)} · ${eur(x.eur)}</td></tr>
+      <tr class="total"><td>Ahorro estimado ${x.per === "mes" ? "al mes" : "por trimestre"}</td><td>${h(x.hAh)} · ${eur(x.eur)}</td></tr>
+      <tr class="total"><td>Ahorro estimado al año</td><td>${h(x.hAh * x.veces)} · ${eur(x.eur * x.veces)}</td></tr>
     </table>
   </div>
   <figure><div class="vid" tabindex="0" role="button" aria-label="Ver en grande: ${esc(x.t)}"><video muted loop playsinline ${quieto ? "" : "autoplay"} preload="metadata" poster="video/clips/${x.p}.jpg"><source src="video/clips/${x.v}.mp4" type="video/mp4"></video></div>
   <figcaption>Demostración de la herramienta (15 segundos). Pulsa para verla en grande.</figcaption></figure>
 </article>`).join("");
-document.getElementById("supuestos").innerHTML = `<tr><th>Tarea</th><th class="n">Volumen</th><th class="n">A mano</th><th class="n">Revisión</th><th class="n">Liberado</th></tr>` +
-  T.map(x => `<tr><td>${esc(x.corto)}</td><td class="n">${miles(x.cant)} ${x.ud}${x.id === "iva" ? " / trim." : " / mes"}</td><td class="n">${coma(x.antes)} min</td><td class="n">${coma(x.despues)} min</td><td class="n">${eur(x.eur)}</td></tr>`).join("");
+document.getElementById("supuestos").innerHTML = `<tr><th>Tarea</th><th class="n">Volumen</th><th class="n">A mano</th><th class="n">Revisión</th><th class="n">Ahorro al año</th></tr>` +
+  T.map(x => `<tr><td>${esc(x.corto)}</td><td class="n">${miles(x.cant)} ${x.ud}${x.id === "iva" ? " / trim." : " / mes"}</td><td class="n">${coma(x.antes)} min</td><td class="n">${coma(x.despues)} min</td><td class="n">${eur(x.eur * x.veces)}</td></tr>`).join("");
 // Formulario de consultas: lo envía Web3Forms (gratis) al correo asociado a la clave, sin que el correo aparezca en la web.
 // La clave se pide en https://web3forms.com con el correo donde se quieren recibir las consultas.
 const CLAVE_WEB3FORMS = "";
